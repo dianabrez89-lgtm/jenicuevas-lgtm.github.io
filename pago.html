@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Método de Pago - Sabritas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Método de Pago</h1>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="promociones.html">Promociones</a>
+        <a href="compras.html">Compras</a>
+    </nav>
+</header>
+
+<section class="seccion">
+    <form class="formulario-pago">
+        <label>
+            <input type="radio" name="pago" value="efectivo"> Pago en efectivo
+        </label>
+
+        <label>
+            <input type="radio" name="pago" value="tarjeta"> Tarjeta de crédito/débito
+        </label>
+
+        <div id="datos-tarjeta" class="oculto">
+            <input type="text" placeholder="Número de tarjeta">
+            <input type="text" placeholder="Nombre del titular">
+            <input type="text" placeholder="Fecha de expiración (MM/AA)">
+            <input type="text" placeholder="CVV">
+        </div>
+
+        <button type="submit">Confirmar Pago</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2025 Sabritas México</p>
+</footer>
+
+<script>
+    const radioTarjeta = document.querySelector('input[value="tarjeta"]');
+    const radioEfectivo = document.querySelector('input[value="efectivo"]');
+    const datosTarjeta = document.getElementById("datos-tarjeta");
+
+    radioTarjeta.addEventListener("change", () => {
+        datosTarjeta.classList.remove("oculto");
+    });
+
+    radioEfectivo.addEventListener("change", () => {
+        datosTarjeta.classList.add("oculto");
+    });
+</script>
+
+</body>
+</html>
